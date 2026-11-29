@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid NURUL YAQIN - Beranda</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Masjid NURUL YAQIN</a></div>
+    <nav class="site-nav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="jadwal-kajian.html">Agenda</a>
+      <a href="buletin.html">Buletin</a>
+      <a href="laporan-kas.html">Keuangan</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <section class="hero card">
+      <div>
+        <h1>Selamat Datang di Website Resmi Masjid NURUL YAQIN</h1>
+        <p>Informasi web ini masih dalam tahap pengembangan-uji coba.</p>
+        <a href="profil.html#pengurus-dkm" class="button">Lihat Pengurus DKM</a>
+      </div>
+      <div class="hero-image">
+        <img src="images/masjid.jpeg" alt="Foto Masjid NURUL YAQIN" />
+      </div>
+    </section>
+
+    <section class="announcement-banner card">
+      <h2>Pengumuman Penting</h2>
+      <div class="running-text" id="runningText" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <h2>Buletin Jumat</h2>
+      <p id="bulletinText">Buletin Jumat akan tampil di sini setelah disimpan oleh admin.</p>
+    </section>
+
+    <section class="grid overview-grid">
+      <article class="card">
+        <h3>Jadwal Shalat</h3>
+        <div id="prayerWidget" class="prayer-widget"></div>
+      </article>
+
+      <article class="card">
+        <h3>Profil & Alamat</h3>
+        <p>Masjid NURUL YAQIN mulai berdiri kisaran tahun 1940, menjadi pusat ibadah, kajian, dan kegiatan sosial jamaah.</p>
+        <dl class="contact-info">
+          <dt>Alamat</dt>
+          <dd>Jl. Lambung Mangkurat Desa Lingsir RT 004, Paringin Selatan.</dd>
+          <dt>Kontak</dt>
+          <dd><a href="https://wa.me/6282353353098" target="_blank" rel="noopener noreferrer">0823-5335-3098</a></dd>
+        </dl>
+        <a href="profil.html" class="button button-secondary">Lihat Profil Lengkap</a>
+        <a href="profil.html#pengurus-dkm" class="button button-secondary">Lihat Pengurus DKM</a>
+      </article>
+
+      <article class="card">
+        <h3>Transparansi Keuangan</h3>
+        <div class="summary-box">
+          <p>Pemasukan: <span id="incomeTotal">Rp 0</span></p>
+          <p>Pengeluaran: <span id="expenseTotal">Rp 0</span></p>
+          <p class="summary-balance">Saldo Akhir: <strong id="balanceTotal">Rp 0</strong></p>
+        </div>
+        <a href="laporan-kas.html" class="button button-secondary">Lihat Laporan Kas</a>
+      </article>
+
+      <article class="card">
+        <h3>Agenda & Dakwah</h3>
+        <div class="mini-list" id="homeAgendaList"></div>
+        <a href="jadwal-kajian.html" class="button button-secondary">Detail Agenda</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masjid NURUL YAQIN - Informasi terlengkap untuk jamaah.</p>
+  </footer>
+
+  <script src="js/jadwal-shalat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

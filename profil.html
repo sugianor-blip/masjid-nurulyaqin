@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid NURUL YAQIN - Profil</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="profil">
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Masjid NURUL YAQIN</a></div>
+    <nav class="site-nav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="jadwal-kajian.html">Agenda</a>
+      <a href="buletin.html">Buletin</a>
+      <a href="laporan-kas.html">Keuangan</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <section class="card page-title">
+      <h1>Profil Masjid</h1>
+      <p>Sejarah, visi misi, lokasi, dan kontak pengurus untuk jamaah.</p>
+    </section>
+
+    <section class="card" id="pengurus-dkm">
+      <h2>Pengurus DKM Masjid</h2>
+      <p>Informasi mengenai pengurus DKM masjid dapat dilihat di bagian ini untuk memudahkan jamaah menghubungi pihak yang bertanggung jawab.</p>
+      <ul>
+        <li><strong>Ketua:</strong> Sugainor</li>
+        <li><strong>Sekretaris:</strong> Muhammad</li>
+        <li><strong>Bendahara:</strong> Aminuddin</li>
+        <li><strong>Sie Kebersihan:</strong> Witeri</li>
+        <li><strong>Sie Acara dan Dakwah:</strong> Hardi</li>
+      </ul>
+      <p>Untuk koordinasi atau pembaruan data, silakan hubungi pengurus melalui WhatsApp resmi:</p>
+      <p><a href="https://wa.me/6282353353098" target="_blank" rel="noopener noreferrer">0823-5335-3098</a></p>
+    </section>
+
+    <section class="grid profile-grid">
+      <article class="card">
+        <img src="images/masjid.jpeg" alt="Foto Masjid NURUL YAQIN" />
+      </article>
+      <article class="card">
+        <h2>Sejarah Singkat</h2>
+        <p>Masjid NURUL YAQIN mulai berdiri pada sekitar tahun 1940, pada masa penjajahan Jepang. Sejak itu masjid ini menjadi pusat ibadah, kajian, dan kegiatan sosial bagi warga Desa Lingsir.</p>
+        <h2>Visi</h2>
+        <p>Menjadi pusat dakwah dan ibadah yang nyaman, bersih, dan transparan bagi seluruh jamaah.</p>
+        <h2>Misi</h2>
+        <ul>
+          <li>Menguatkan silaturahmi antar jamaah dan pengurus.</li>
+          <li>Menyediakan layanan informasi jadwal dan kas yang terbuka.</li>
+          <li>Menyelenggarakan kajian rutin dan kegiatan sosial.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Lokasi & Kontak</h2>
+        <p>Jl. Lambung Mangkurat, Desa Lingsir RT 004, Paringin Selatan.</p>
+        <p>WA: <a href="https://wa.me/6282353353098" target="_blank" rel="noopener noreferrer">0823-5335-3098</a></p>
+        <div class="map-wrapper">
+          <iframe title="Lokasi Masjid NURUL YAQIN" src="https://www.google.com/maps?q=-2.364995%2C115.446357&z=16&output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Jadwal Shalat</h2>
+      <div id="prayerWidget" class="prayer-widget"></div>
+    </section>
+
+    <section class="card">
+      <h2>Pengumuman Penting</h2>
+      <div class="running-text" id="runningText" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masjid NURUL YAQIN - Profil dan informasi lokasi masjid.</p>
+  </footer>
+
+  <script src="js/jadwal-shalat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

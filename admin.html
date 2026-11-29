@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid NURUL YAQIN - Admin</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Masjid NURUL YAQIN</a></div>
+    <nav class="site-nav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="jadwal-kajian.html">Agenda</a>
+      <a href="buletin.html">Buletin</a>
+      <a href="laporan-kas.html">Keuangan</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <section class="card page-title">
+      <h1>Admin Pengurus DKM</h1>
+      <p>Kelola data kas, agenda kajian, dan pengumuman tanpa harus mengubah kode sumber.</p>
+    </section>
+
+    <section class="card" id="loginSection">
+      <h2>Login Admin</h2>
+      <form id="loginForm" class="form-grid">
+        <label for="adminUsername">Username</label>
+        <div class="input-with-button">
+          <input type="text" id="adminUsername" name="adminUsername" placeholder="admin" autocomplete="username" required />
+          <button type="button" class="input-toggle-btn" data-target="adminUsername" aria-pressed="false">Sembunyikan</button>
+        </div>
+
+        <label for="adminPassword">Password</label>
+        <div class="input-with-button">
+          <input type="password" id="adminPassword" name="adminPassword" placeholder="********" autocomplete="current-password" required />
+          <button type="button" class="input-toggle-btn" data-target="adminPassword" aria-pressed="false">Lihat</button>
+        </div>
+
+        <button type="submit" class="button" id="loginButton">Masuk</button>
+      </form>
+      <p class="alert">Gunakan akun pengurus DKM untuk mengelola data transparansi kas dan agenda.</p>
+      <span id="loginMessage" class="alert hidden" aria-live="polite"></span>
+    </section>
+
+    <section class="card hidden" id="adminContent">
+      <div class="admin-section">
+        <h2>Pengumuman Penting</h2>
+        <form id="announcementForm" class="form-grid">
+          <label for="announcementText">Teks Pengumuman</label>
+          <textarea id="announcementText" name="announcementText" placeholder="Masukkan pengumuman penting..." required></textarea>
+          <button type="submit" class="button">Simpan Pengumuman</button>
+          <span id="announcementMessage" class="alert hidden" aria-live="polite"></span>
+        </form>
+      </div>
+
+      <div class="admin-section">
+        <h2>Kelola Buletin Jumat</h2>
+        <form id="bulletinForm" class="form-grid">
+          <label for="bulletinInput">Isi Buletin Jumat</label>
+          <textarea id="bulletinInput" name="bulletinInput" placeholder="Masukkan buletin Jumat untuk jamaah..." required></textarea>
+
+          <label for="bulletinImageInput">URL Foto Buletin (opsional)</label>
+          <input type="text" id="bulletinImageInput" name="bulletinImageInput" placeholder="images/masjid.jpeg atau https://..." />
+
+          <button type="button" id="saveBulletinButton" class="button">Simpan Buletin</button>
+          <span id="bulletinMessage" class="alert hidden" aria-live="polite"></span>
+        </form>
+      </div>
+
+      <div class="admin-section">
+        <h2>Kelola Kas</h2>
+        <form id="kasForm" class="form-grid">
+          <label for="kasDate">Tanggal</label>
+          <input type="date" id="kasDate" required />
+
+          <label for="kasType">Jenis</label>
+          <select id="kasType" required>
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+
+          <label for="kasCategory">Kategori</label>
+          <input type="text" id="kasCategory" placeholder="Infak Jumat, Listrik, Donasi" required />
+
+          <label for="kasAmount">Jumlah</label>
+          <input type="number" id="kasAmount" min="0" placeholder="0" required />
+
+          <label for="kasNote">Keterangan</label>
+          <textarea id="kasNote" placeholder="Keterangan singkat" required></textarea>
+
+          <button type="submit" class="button">Tambah Data Kas</button>
+        </form>
+        <div class="table-scroll">
+          <table class="data-table" id="adminKasTable">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Jenis</th>
+                <th>Kategori</th>
+                <th>Jumlah</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-section">
+        <h2>Kelola Agenda Kajian</h2>
+        <form id="agendaForm" class="form-grid">
+          <label for="agendaTitle">Kegiatan</label>
+          <input type="text" id="agendaTitle" placeholder="Kajian Remaja, Majelis Taklim" required />
+
+          <label for="agendaDate">Tanggal / Waktu</label>
+          <input type="text" id="agendaDate" placeholder="Senin, 18.00" required />
+
+          <label for="agendaSpeaker">Pemateri</label>
+          <input type="text" id="agendaSpeaker" placeholder="Ust. Ahmad" required />
+
+          <label for="agendaLocation">Lokasi</label>
+          <input type="text" id="agendaLocation" placeholder="Aula Masjid" required />
+
+          <button type="submit" class="button">Tambah Agenda</button>
+        </form>
+        <div class="admin-list" id="adminAgendaList"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="button button-secondary" id="logoutButton" type="button">Keluar</button>
+        <span id="adminMessage" class="alert hidden"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masjid NURUL YAQIN - Panel admin sederhana untuk pengurus DKM.</p>
+  </footer>
+
+  <script src="js/jadwal-shalat.js"></script>
+  <script src="js/main.js?v=20260809-2"></script>
+</body>
+</html>

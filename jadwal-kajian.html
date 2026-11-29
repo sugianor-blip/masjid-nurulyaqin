@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid NURUL YAQIN - Jadwal Kajian</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="agenda">
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Masjid NURUL YAQIN</a></div>
+    <nav class="site-nav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="jadwal-kajian.html">Agenda</a>
+      <a href="buletin.html">Buletin</a>
+      <a href="laporan-kas.html">Keuangan</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <section class="card page-title">
+      <h1>Agenda Kajian & Petugas Jumat</h1>
+      <p>Informasi pengajian rutin, majelis taklim, dan daftar petugas Jumat pekan ini.</p>
+    </section>
+
+    <section class="card">
+      <h2>Jadwal Petugas Jumat</h2>
+      <div class="table-scroll">
+        <table class="data-table" id="jumatTeamTable">
+          <thead>
+            <tr>
+              <th>Peran</th>
+              <th>Nama</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Agenda Kajian dan Kegiatan</h2>
+      <div class="agenda-list" id="agendaList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Buletin Jumat</h2>
+      <p id="bulletinText">Buletin Jumat akan tampil di sini setelah disimpan oleh admin.</p>
+    </section>
+
+    <section class="card">
+      <h2>Pengumuman Penting</h2>
+      <div class="running-text" id="runningText" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masjid NURUL YAQIN - Agenda dakwah dan pelayanan ibadah.</p>
+  </footer>
+
+  <script src="js/jadwal-shalat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

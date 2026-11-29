@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masjid NURUL YAQIN - Laporan Kas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="laporan">
+  <header class="site-header">
+    <div class="brand"><a href="index.html">Masjid NURUL YAQIN</a></div>
+    <nav class="site-nav">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil</a>
+      <a href="jadwal-kajian.html">Agenda</a>
+      <a href="buletin.html">Buletin</a>
+      <a href="laporan-kas.html">Keuangan</a>
+      <a href="admin.html" class="admin-link">Admin</a>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    <section class="card page-title">
+      <h1>Transparansi Kas</h1>
+      <p>Rekap pemasukan dan pengeluaran kas masjid yang dapat dilihat jamaah secara terbuka.</p>
+    </section>
+
+    <section class="summary-row card">
+      <div>
+        <h3>Pemasukan</h3>
+        <p id="incomeTotal">Rp 0</p>
+      </div>
+      <div>
+        <h3>Pengeluaran</h3>
+        <p id="expenseTotal">Rp 0</p>
+      </div>
+      <div>
+        <h3>Saldo Akhir</h3>
+        <p id="balanceTotal">Rp 0</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Detail Saldo Kas</h2>
+      <div class="table-scroll">
+        <table class="data-table" id="kasTable">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Jenis</th>
+              <th>Kategori</th>
+              <th>Jumlah</th>
+              <th>Keterangan</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Masjid NURUL YAQIN - Transparansi kas masjid untuk jamaah.</p>
+  </footer>
+
+  <script src="js/jadwal-shalat.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
