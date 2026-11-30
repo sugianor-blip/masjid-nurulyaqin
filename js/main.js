@@ -69,8 +69,7 @@ function loadLocalData() {
 
 async function loadAppData() {
   const localData = loadLocalData();
-  if (window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/')) {
-    // GitHub Pages (and other static hosts) cannot run the PHP data API.
+  if (window.location.protocol === 'file:') {
     return localData;
   }
 
@@ -98,7 +97,7 @@ async function saveAppData(data) {
   window.appData = normalizedData;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizedData));
 
-  if (window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/')) {
+  if (window.location.protocol === 'file:') {
     return { savedToServer: false };
   }
 
@@ -507,18 +506,15 @@ async function initAdminPage() {
   const elements = getAdminElements();
   if (!elements.loginForm || !elements.announcementForm || !elements.kasForm || !elements.agendaForm) return;
 
-  const localOnlyMode = window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/');
-
   let isLoggedIn = false;
   try {
-    if (localOnlyMode) throw new Error('local-only');
     const response = await fetch(AUTH_API_URL, { cache: 'no-store' });
     if (!response.ok) throw new Error('Sesi tidak dapat diperiksa.');
     const status = await response.json();
     isLoggedIn = status.authenticated === true;
     csrfToken = status.csrfToken || null;
   } catch (err) {
-    if (!localOnlyMode) setAdminMessage('Tidak dapat terhubung ke layanan autentikasi server.', true);
+    setAdminMessage('Tidak dapat terhubung ke layanan autentikasi server.', true);
   }
 
   setAdminLoginState(isLoggedIn);
@@ -548,11 +544,6 @@ async function initAdminPage() {
     setAdminMessage('Data berhasil diunduh. Ganti isi defaultData di js/main.js dengan isi file JSON ini, lalu commit dan push js/main.js.', false);
   });
 
-  if (localOnlyMode) {
-    setAdminLoginState(true);
-    setAdminMessage('Mode uji coba: perubahan tersimpan hanya di browser dan perangkat ini.', false);
-  }
-
   const handleAdminLogin = async (event) => {
     event.preventDefault();
     const username = document.getElementById('adminUsername')?.value.trim();
@@ -560,13 +551,6 @@ async function initAdminPage() {
 
     if (!username || !password) {
       setAdminMessage('Masukkan username dan password terlebih dahulu.', true);
-      return;
-    }
-
-    if (localOnlyMode) {
-      setAdminLoginState(true);
-      setAdminMessage('Mode uji coba tidak memakai login server. Perubahan tersimpan lokal di browser ini.', false);
-      elements.loginForm.reset();
       return;
     }
 
