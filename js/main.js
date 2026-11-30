@@ -5,25 +5,21 @@ const AUTH_API_URL = 'api/auth.php';
 let csrfToken = null;
 
 const defaultData = {
-  announcement: 'Info penting: Hari ini praktik kerja bakti setelah Shalat Dzuhur, jamaah diharapkan hadir tepat waktu.',
+  announcement: 'Info penting: web ini masih dalam pengembangan dalam masa uji coba',
   bulletin: 'Buletin Jumat Masjid NURUL YAQIN\n\nJadwal khatib dan imam, donasi, serta kegiatan minggu ini akan disampaikan secara lengkap. Jamaah diharapkan hadir tepat waktu dan menjaga kebersihan lingkungan masjid.',
   bulletinImage: 'images/masjid.jpeg',
-  lastUpdated: 0,
+  lastUpdated: 1796049156531,
   prayerTimes: prayerSchedule,
   financeEntries: [
-    { id: 'kas-1', date: '2026-08-01', type: 'Pemasukan', category: 'Infak Jumat', amount: 1200000, note: 'Infak Jumat pekan ini' },
-    { id: 'kas-2', date: '2026-08-02', type: 'Pengeluaran', category: 'Listrik', amount: 450000, note: 'Tagihan listrik' },
-    { id: 'kas-3', date: '2026-08-03', type: 'Pemasukan', category: 'Donasi', amount: 600000, note: 'Donasi warga' },
-    { id: 'kas-4', date: '2026-08-04', type: 'Pengeluaran', category: 'Kebersihan', amount: 250000, note: 'Perlengkapan kebersihan' }
+    { id: 'kas-1796049156531', date: '2026-11-30', type: 'Pemasukan', category: 'infak', amount: 2168000, note: 'Total kas masjid Nurul Yaqin' }
   ],
   fridayTeam: [
-    { role: 'Imam Jumat', name: 'Ust. Muhammad Arsyad' },
-    { role: 'Khatib Jumat', name: 'Ust. Muhammad Arsyad' },
-    { role: 'Muadzin Jumat', name: 'Rezky Fadillah' }
+    { role: 'Imam Jumat', name: 'Ust. Ahmad Fauzi' },
+    { role: 'Khatib Jumat', name: 'Ust. Sulaiman' },
+    { role: 'Muadzin Jumat', name: 'Bpk. Yudi Saputra' }
   ],
   agendas: [
-    { id: 'agenda-1', title: 'Kajian Remaja', datetime: 'Senin 19.00', speaker: 'Ust. Aulia', location: 'Ruang Serbaguna' },
-    { id: 'agenda-2', title: 'Majelis Taklim Wanita', datetime: 'Rabu 15.00', speaker: 'Ust. Nurul', location: 'Serambi Masjid' }
+    { id: 'agenda-1796049036816', title: 'majlis taklim', datetime: 'masih wacana', speaker: 'Ust.......', location: 'Aula Masjid' }
   ]
 };
 
