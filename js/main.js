@@ -17,9 +17,9 @@ const defaultData = {
     { id: 'kas-4', date: '2026-08-04', type: 'Pengeluaran', category: 'Kebersihan', amount: 250000, note: 'Perlengkapan kebersihan' }
   ],
   fridayTeam: [
-    { role: 'Imam Jumat', name: 'Ust. Ahmad Fauzi' },
-    { role: 'Khatib Jumat', name: 'Ust. Sulaiman' },
-    { role: 'Muadzin Jumat', name: 'Bpk. Yudi Saputra' }
+    { role: 'Imam Jumat', name: 'Ust. Muhammad Arsyad' },
+    { role: 'Khatib Jumat', name: 'Ust. Muhammad Arsyad' },
+    { role: 'Muadzin Jumat', name: 'Rezky Fadillah' }
   ],
   agendas: [
     { id: 'agenda-1', title: 'Kajian Remaja', datetime: 'Senin 19.00', speaker: 'Ust. Aulia', location: 'Ruang Serbaguna' },
@@ -73,7 +73,8 @@ function loadLocalData() {
 
 async function loadAppData() {
   const localData = loadLocalData();
-  if (window.location.protocol === 'file:') {
+  if (window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/')) {
+    // GitHub Pages (and other static hosts) cannot run the PHP data API.
     return localData;
   }
 
@@ -101,7 +102,7 @@ async function saveAppData(data) {
   window.appData = normalizedData;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizedData));
 
-  if (window.location.protocol === 'file:') {
+  if (window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/')) {
     return { savedToServer: false };
   }
 
@@ -441,6 +442,7 @@ function getAdminElements() {
     agendaLocation: document.getElementById('agendaLocation'),
     adminAgendaList: document.getElementById('adminAgendaList'),
     logoutButton: document.getElementById('logoutButton'),
+    exportDataButton: document.getElementById('exportDataButton'),
     adminMessage: document.getElementById('adminMessage')
   };
 }
@@ -480,7 +482,7 @@ function setAdminLoginState(value) {
 
 function getSaveSuccessMessage(message, result) {
   if (result?.savedToServer === false) {
-    return `${message} Catatan: saat dibuka langsung sebagai file, data hanya tersimpan di browser ini.`;
+    return `${message} Data hanya tersimpan di browser dan perangkat ini.`;
   }
   return message;
 }
@@ -509,19 +511,18 @@ async function initAdminPage() {
   const elements = getAdminElements();
   if (!elements.loginForm || !elements.announcementForm || !elements.kasForm || !elements.agendaForm) return;
 
-  if (window.location.protocol === 'file:') {
-    setAdminMessage('Perhatian: saat membuka file langsung (file://), perubahan hanya disimpan di browser ini. Gunakan http://localhost/web-masjid agar perubahan terlihat di browser lain.', true);
-  }
+  const localOnlyMode = window.location.protocol === 'file:' || !window.location.pathname.includes('/web-masjid/');
 
   let isLoggedIn = false;
   try {
+    if (localOnlyMode) throw new Error('local-only');
     const response = await fetch(AUTH_API_URL, { cache: 'no-store' });
     if (!response.ok) throw new Error('Sesi tidak dapat diperiksa.');
     const status = await response.json();
     isLoggedIn = status.authenticated === true;
     csrfToken = status.csrfToken || null;
   } catch (err) {
-    setAdminMessage('Tidak dapat terhubung ke layanan autentikasi server.', true);
+    if (!localOnlyMode) setAdminMessage('Tidak dapat terhubung ke layanan autentikasi server.', true);
   }
 
   setAdminLoginState(isLoggedIn);
@@ -536,6 +537,26 @@ async function initAdminPage() {
   renderAdminAgendaList();
   attachAdminInputToggles();
 
+  elements.exportDataButton?.addEventListener('click', () => {
+    const data = { ...getStoredData() };
+    delete data.prayerTimes;
+    const blob = new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'masjid-data.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    setAdminMessage('Data berhasil diunduh. Ganti isi defaultData di js/main.js dengan isi file JSON ini, lalu commit dan push js/main.js.', false);
+  });
+
+  if (localOnlyMode) {
+    setAdminLoginState(true);
+    setAdminMessage('Mode uji coba: perubahan tersimpan hanya di browser dan perangkat ini.', false);
+  }
+
   const handleAdminLogin = async (event) => {
     event.preventDefault();
     const username = document.getElementById('adminUsername')?.value.trim();
@@ -543,6 +564,13 @@ async function initAdminPage() {
 
     if (!username || !password) {
       setAdminMessage('Masukkan username dan password terlebih dahulu.', true);
+      return;
+    }
+
+    if (localOnlyMode) {
+      setAdminLoginState(true);
+      setAdminMessage('Mode uji coba tidak memakai login server. Perubahan tersimpan lokal di browser ini.', false);
+      elements.loginForm.reset();
       return;
     }
 
