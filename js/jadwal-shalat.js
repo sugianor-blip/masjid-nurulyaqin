@@ -109,6 +109,11 @@ function getDailyPrayerTimes(date, location) {
   ];
 }
 
+function getBalanganPrayerTimes(date = new Date()) {
+  // Jadwal harian dihitung ulang dari koordinat masjid di Balangan (WITA).
+  return getDailyPrayerTimes(date, PRAYER_LOCATION);
+}
+
 function getNextPrayerIndex(schedule) {
   const now = new Date();
   for (let i = 0; i < schedule.length; i += 1) {
@@ -123,7 +128,7 @@ function getNextPrayerIndex(schedule) {
 
 function renderPrayerWidget(element) {
   if (!element) return;
-  const data = window.appData?.prayerTimes || getDailyPrayerTimes(new Date(), PRAYER_LOCATION) || prayerSchedule;
+  const data = getBalanganPrayerTimes(new Date()) || prayerSchedule;
   const nextIndex = getNextPrayerIndex(data);
   const table = document.createElement('table');
   const thead = document.createElement('thead');

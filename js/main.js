@@ -818,7 +818,7 @@ async function initAdminPage() {
 
 async function initPage() {
   window.appData = await loadAppData();
-  window.appData.prayerTimes = getDailyPrayerTimes(new Date(), PRAYER_LOCATION);
+  window.appData.prayerTimes = getBalanganPrayerTimes(new Date());
   const page = document.body.dataset.page;
   const prayerEl = document.getElementById('prayerWidget');
   if (prayerEl) {
